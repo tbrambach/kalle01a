@@ -24,19 +24,61 @@ import de.kalle.robotlink.ScanErgebnis;
  */
 public class Roboter {
 
-  private final Robotersteuerung steuerung;
+  private Robotersteuerung steuerung;
+  private double geschwindigkeit = 10;
 
   /** Erzeugt den Roboter mit seiner Steuerung; das Spielfeld setzt ihn in die Mitte. */
   public Roboter(Robotersteuerung steuerung) {
     this.steuerung = steuerung;
   }
 
-  // AUFGABE 1: public void fahre(double strecke)
-  //   Fährt die Strecke in cm geradeaus. Negative Werte bedeuten rückwärts.
+  public void fahre(double strecke) {
+    this.steuerung.fahre(geschwindigkeit, strecke);
+  }
 
-  // AUFGABE 2: public void drehe(double grad)
-  //   Dreht den Roboter auf der Stelle. Positive Winkel nach rechts, negative nach links.
+  public void drehe(double grad) {
+    Direction richtung;
+    
+    if (grad < 0) {
+      richtung = Direction.RIGHT;
+      grad = -grad;
+    }
+    else {
+      richtung = Direction.LEFT;
+    }
+    if (grad > 180) {
+      grad = 180.;
+    }
 
-  // AUFGABE 3: public ScanErgebnis scan()
-  //   Scannt das Spielfeld und gibt das Ergebnis zurück.
+    steuerung.drehe(richtung, grad);
+  }
+
+  public void test1() {
+    this.fahre(20.);
+    this.drehe(-90.);
+    this.drehe(90.);
+    this.drehe(270.);
+    this.drehe(-270.);
+    this.drehe(180.);
+    this.fahre(20.);
+    this.drehe(180.);
+  }
+
+  public void circle(double radius) {
+    this.fahre(radius);
+    this.drehe(90.);
+        
+    int schritte = 360;
+    double delta_winkel = 360 / schritte;
+    double winkel = 0 / schritte;
+    double schrittweite = radius * 2 * 3.1415 / schritte;
+    
+    while (winkel < 360) {
+      fahre(schrittweite);
+      drehe(delta_winkel);
+      winkel = winkel + delta_winkel;
+    }
+  }
+
+  
 }

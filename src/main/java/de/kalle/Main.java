@@ -1,15 +1,15 @@
 package de.kalle;
 
+import javax.swing.SwingUtilities;
+
 import de.kalle.controller.SimulationController;
 import de.kalle.model.FieldSetup;
 import de.kalle.model.GameField;
 import de.kalle.robotlink.ProgrammStopp.ProgrammAngehalten;
 import de.kalle.robotlink.Robotersteuerung;
-import de.kalle.robotlink.ScanErgebnis;
 import de.kalle.simulation.PhysicsEngine;
 import de.kalle.view.swing.MainWindow;
 import de.kalle.view.swing.SwingFieldView;
-import javax.swing.SwingUtilities;
 
 /** Startpunkt des Programms. Der Ablauf des Roboters steht in {@link #programm(Robotersteuerung)}. */
 public final class Main {
@@ -31,10 +31,9 @@ public final class Main {
   private static void programm(Robotersteuerung steuerung) {
     Roboter roboter = new Roboter(steuerung);
 
-    // Beispiel (sobald ihr die Methoden in der Klasse Roboter geschrieben habt):
-    // roboter.drehe(90);
-    // roboter.fahre(10);
-    // ScanErgebnis scan = roboter.scan();
+    //roboter.test1();
+
+    roboter.circle(10);
   }
 
   private static GameField startSimulation() {
