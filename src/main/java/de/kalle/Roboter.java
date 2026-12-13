@@ -64,7 +64,7 @@ public class Roboter {
     this.drehe(180.);
   }
 
-  public void circle(double radius) {
+  public void kreis(double radius) {
     this.fahre(radius);
     this.drehe(90.);
         
@@ -74,10 +74,35 @@ public class Roboter {
     double schrittweite = radius * 2 * 3.1415 / schritte;
     
     while (winkel < 360) {
-      fahre(schrittweite);
-      drehe(delta_winkel);
+      this.fahre(schrittweite);
+      this.drehe(delta_winkel);
       winkel = winkel + delta_winkel;
     }
+    this.drehe(90);
+    this.fahre(radius);
+    this.drehe(180);
+  }
+
+  public void quadrat(double breite) {
+    this.fahre(breite/2);
+    this.drehe(90);
+    this.fahre(breite/2);
+    for (int i = 0; i < 3; i++) {
+      this.drehe(90);
+      this.fahre(breite);
+    }
+    this.drehe(90);
+    this.fahre(breite/2);
+    this.drehe(90);
+    this.fahre(breite/2);
+    this.drehe(180);
+  }
+
+  public void torschuss() {
+    this.drehe(20);
+    this.fahre(30);
+    this.drehe(-40);
+    this.fahre(20);
   }
 
   

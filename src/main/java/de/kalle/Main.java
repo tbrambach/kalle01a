@@ -33,7 +33,9 @@ public final class Main {
 
     //roboter.test1();
 
-    roboter.circle(10);
+    //roboter.kreis(10);
+    //roboter.quadrat(10);
+    roboter.torschuss();
   }
 
   private static GameField startSimulation() {
